@@ -330,6 +330,8 @@ void TpEqualTimeAccumulator<Parameters, Data>::initialize_my_configuration() {
       }
     }
   }
+
+  spin_ZZ_chi_accumulated = 0;
 }
 
 template <class Parameters, class Data>
