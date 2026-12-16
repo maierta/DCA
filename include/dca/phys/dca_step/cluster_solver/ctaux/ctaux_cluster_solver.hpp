@@ -332,8 +332,8 @@ double CtauxClusterSolver<device_t, Parameters, Data, DIST>::finalize(
   dca_info_struct.average_expansion_order(dca_iteration_) = integral / total;
 
   dca_info_struct.sign(dca_iteration_) =
-      accumulator_.get_accumulated_phase() /
-      static_cast<double>(accumulator_.get_number_of_measurements());
+      std::real(accumulated_sign_) /
+      static_cast<double>(parameters_.get_measurements()[dca_iteration_]);
 
   dca_info_struct.thermalization_per_mpi_task(dca_iteration_) =
       thermalization_time_ / double(concurrency_.number_of_processors());
